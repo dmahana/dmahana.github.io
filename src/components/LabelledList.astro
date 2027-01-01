@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  items: string[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<h3>{label}</h3>
+<ul>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  h3 {
+    margin: var(--space-m) 0 var(--space-xs);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 0.25rem var(--space-m);
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+</style>

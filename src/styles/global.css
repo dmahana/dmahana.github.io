@@ -70,6 +70,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
+ul {
+  list-style-type: disc;
+}
+
 button {
   font: inherit;
   color: inherit;

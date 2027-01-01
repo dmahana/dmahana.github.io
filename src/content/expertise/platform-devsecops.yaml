@@ -1,0 +1,15 @@
+title: Platform Engineering & DevSecOps
+order: 2
+established:
+  - Azure DevOps
+  - CI/CD architecture
+  - Reusable Terraform modules
+  - Docker and containerisation
+  - Azure Container Apps
+  - Infrastructure automation
+  - Python
+  - PowerShell
+  - Secure software delivery
+  - Engineering standards and enablement
+practical:
+  - Kubernetes (AKS)

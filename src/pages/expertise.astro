@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import LabelledList from '../components/LabelledList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const domains = (await getCollection('expertise')).sort((a, b) => a.data.order - b.data.order);
+
+const groups = [
+  {
+    key: 'established',
+    label: 'Established',
+    meaning: 'core skills I work with and lead on.',
+  },
+  {
+    key: 'practical',
+    label: 'Practical experience',
+    meaning: 'hands-on use in delivered work.',
+  },
+  {
+    key: 'learning',
+    label: 'Currently learning',
+    meaning: 'active professional development, not established expertise.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Expertise | Deepak Kumar Mahana"
+  description="Deepak Kumar Mahana's expertise in cloud architecture, platform engineering, cybersecurity, data and automation, and current learning in AI."
+>
+  <PageIntro
+    title="Expertise"
+    intro="Cloud architecture and platform engineering, backed by cybersecurity and automation."
+  />
+  <ul class="key">
+    {
+      groups.map(({ label, meaning }) => (
+        <li>
+          <strong>{label}:</strong> {meaning}
+        </li>
+      ))
+    }
+  </ul>
+  {
+    domains.map(({ id, data }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{data.title}</h2>
+        {groups.map(({ key, label }) => {
+          const items = data[key];
+          return items && <LabelledList label={label} items={items} />;
+        })}
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .key {
+    margin: var(--space-m) 0 var(--space-l);
+    padding: 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .key strong {
+    color: var(--text);
+  }
+
+  section {
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+</style>
