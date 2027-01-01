@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Deepak Kumar Mahana | Cloud, Platform & Security Engineer"
+  description="Deepak Kumar Mahana, Cloud, Platform & Security Engineer in Sydney, Australia."
+>
+  <h1>Deepak Kumar Mahana</h1>
+  <p class="headline">Cloud, Platform &amp; Security Engineer</p>
+  <p class="tagline">Building secure, scalable and intelligent technology platforms.</p>
+  <p class="location">Sydney, Australia</p>
+</BaseLayout>
+
+<style>
+  .headline {
+    margin-top: var(--space-s);
+    color: var(--accent);
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .tagline {
+    margin-top: var(--space-m);
+    max-width: 34rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+  }
+
+  .location {
+    margin-top: var(--space-l);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+</style>
