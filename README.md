@@ -2,7 +2,7 @@
 
 Source for the personal portfolio site of Deepak Kumar Mahana, built with [Astro](https://astro.build).
 
-The live site is still served from the `legacy-site` branch until cutover.
+Live site: <https://dmahana.github.io/>
 
 ## Prerequisites
 
@@ -19,10 +19,21 @@ The live site is still served from the `legacy-site` branch until cutover.
 | `npm run build`   | Build the static site into `dist/`    |
 | `npm run preview` | Serve the built site locally          |
 
+## Deployment
+
+`.github/workflows/ci.yml` type-checks, lints and builds every pull request. A push to `main`, including a merged
+pull request, runs the same checks and then publishes `dist/` to GitHub Pages. A failed check stops the deployment.
+
+This needs **Settings → Pages → Source** set to **GitHub Actions**.
+
+To undo a change, revert its pull request and merge the revert. To go back to the old site, set the Pages source to
+**Deploy from a branch** and choose `legacy-site` and `/ (root)`. Deployments from `main` will fail until the source
+is set back to **GitHub Actions**.
+
 ## Folder layout
 
 ```text
-.github/workflows/  CI checks
+.github/workflows/  Checks and deployment
 public/             Files served as they are (favicon, link preview image, robots.txt)
 src/assets/         Images processed by Astro
 src/components/     Header, footer, theme toggle, page intro and labelled list
