@@ -3,3 +3,16 @@ roles:
   - title: DevSecOps Engineer
     location: North Sydney, New South Wales, Australia
     start: 2025-11
+responsibilities:
+  - Cybersecurity governance and security operations across Azure and on-premises environments.
+  - Security architecture reviews and deployment of secure technology solutions.
+  - Infrastructure as code with Terraform, and secure CI/CD pipelines in Azure DevOps.
+  - Vulnerability management and remediation.
+  - Security incident monitoring and investigation.
+  - Administration of network security controls, including firewalls.
+  - Identity and access management, including role-based access control (RBAC) and Conditional Access.
+technologies:
+  - Azure
+  - Microsoft Entra ID
+  - Terraform
+  - Azure DevOps
