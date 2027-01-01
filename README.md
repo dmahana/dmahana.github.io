@@ -23,13 +23,13 @@ The live site is still served from the `legacy-site` branch until cutover.
 
 ```text
 .github/workflows/  CI checks
-public/             Files served as they are (favicon)
+public/             Files served as they are (favicon, link preview image, robots.txt)
 src/assets/         Images processed by Astro
 src/components/     Header, footer, theme toggle, page intro and labelled list
 src/content/        About text, plus experience and expertise entries (one YAML file each)
 src/content.config.ts  Schemas for the entries
 src/layouts/        Base page layout
-src/pages/          Pages (one route per file)
+src/pages/          Pages (one route per file), the 404 page and the sitemap endpoint
 src/styles/         Global styles and design tokens
 ```
 
@@ -37,6 +37,7 @@ src/styles/         Global styles and design tokens
 
 - About text: `src/content/about.md` (the intro line is the `intro` field at the top).
 - Home text: `src/pages/index.astro`.
+- Link preview image: replace `public/og.png` with another 1200x630 PNG.
 
 Each experience or expertise entry is one `.yaml` file (not `.yml`). The schemas in `src/content.config.ts` are strict, so a missing,
 misspelt or unknown field fails the build. Quote any value that contains a colon followed by a space.

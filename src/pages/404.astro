@@ -1,0 +1,24 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Deepak Kumar Mahana"
+  description="This page could not be found."
+  noindex
+>
+  <PageIntro title="Page not found" intro="The page you're looking for doesn't exist or has moved." />
+  <p><a href="/">Go to the home page</a></p>
+</BaseLayout>
+
+<style>
+  p {
+    margin-top: var(--space-m);
+  }
+
+  a {
+    display: inline-block;
+    min-height: 1.5rem;
+  }
+</style>
