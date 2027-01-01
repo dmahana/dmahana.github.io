@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+import PageIntro from '../components/PageIntro.astro';
+import { Content, frontmatter } from '../content/about.md';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Deepak Kumar Mahana"
+  description="About Deepak Kumar Mahana: background, engineering principles, technical leadership and current focus."
+>
+  <PageIntro title="About" intro={frontmatter.intro} />
+  <Image
+    class="photo"
+    src={profile}
+    alt="Deepak Kumar Mahana"
+    width={240}
+    densities={[1, 2, 3]}
+    loading="eager"
+  />
+  <div class="prose">
+    <Content />
+  </div>
+</BaseLayout>
+
+<style>
+  .photo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: var(--space-l);
+    border-radius: 0.375rem;
+  }
+
+  .prose {
+    margin-top: var(--space-l);
+    border-top: 1px solid var(--rule);
+  }
+
+  .prose :global(h2) {
+    margin: var(--space-l) 0 0;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  .prose :global(p),
+  .prose :global(ul) {
+    margin: var(--space-s) 0 0;
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.25rem;
+  }
+</style>

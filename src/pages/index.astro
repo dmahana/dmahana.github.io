@@ -1,15 +1,53 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const domains = (await getCollection('expertise')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
   title="Deepak Kumar Mahana | Cloud, Platform & Security Engineer"
-  description="Deepak Kumar Mahana, Cloud, Platform & Security Engineer in Sydney, Australia."
+  description="Deepak Kumar Mahana is a Cloud, Platform & Security Engineer in Sydney, Australia, with more than 11 years of experience across cloud, infrastructure, DevOps and cybersecurity."
 >
   <h1>Deepak Kumar Mahana</h1>
   <p class="headline">Cloud, Platform &amp; Security Engineer</p>
   <p class="tagline">Building secure, scalable and intelligent technology platforms.</p>
+  <p class="summary">
+    I design and build cloud platforms on Microsoft Azure, with security and automation built in from
+    the start. I have more than 11 years of experience across cloud, infrastructure, DevOps and
+    cybersecurity.
+  </p>
   <p class="location">Sydney, Australia</p>
+  <div class="actions">
+    <a class="primary" href="/experience/">View experience</a>
+    <a class="secondary" href="#contact">Get in touch</a>
+  </div>
+
+  <section class="expertise" aria-labelledby="expertise-heading">
+    <h2 id="expertise-heading">Core expertise</h2>
+    <ul>
+      {
+        domains.map(({ id, data }) => (
+          <li>
+            <a href={`/expertise/#${id}`}>{data.title}</a>
+            {data.learning && !data.established && !data.practical && (
+              <span class="state">Currently learning</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p>The best way to reach me is by email or LinkedIn.</p>
+    <ul>
+      <li>Email: <a href="mailto:dkmahana92@gmail.com">dkmahana92@gmail.com</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/dkmahana/">linkedin.com/in/dkmahana</a></li>
+      <li>GitHub: <a href="https://github.com/dmahana">github.com/dmahana</a></li>
+    </ul>
+  </section>
 </BaseLayout>
 
 <style>
@@ -28,8 +66,91 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-size: 1.125rem;
   }
 
+  .summary {
+    margin-top: var(--space-s);
+    max-width: 34rem;
+  }
+
   .location {
+    margin-top: var(--space-m);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-m);
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--space-xs);
+    border: 1px solid var(--control-border);
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .actions a:hover {
+    border-color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .actions .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .actions .secondary {
+    color: var(--text);
+  }
+
+  @media (min-width: 30rem) {
+    .actions a {
+      padding: 0 var(--space-s);
+    }
+  }
+
+  section {
     margin-top: var(--space-l);
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  section p {
+    margin-top: var(--space-s);
+  }
+
+  ul {
+    margin: var(--space-s) 0 0;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin-top: var(--space-xs);
+  }
+
+  li a {
+    display: inline-block;
+    min-height: 1.5rem;
+    vertical-align: top;
+  }
+
+  .state {
+    display: inline-block;
+    margin-left: var(--space-xs);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.875rem;

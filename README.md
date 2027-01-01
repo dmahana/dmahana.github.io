@@ -26,7 +26,7 @@ The live site is still served from the `legacy-site` branch until cutover.
 public/             Files served as they are (favicon)
 src/assets/         Images processed by Astro
 src/components/     Header, footer, theme toggle, page intro and labelled list
-src/content/        Experience and expertise entries (one YAML file each)
+src/content/        About text, plus experience and expertise entries (one YAML file each)
 src/content.config.ts  Schemas for the entries
 src/layouts/        Base page layout
 src/pages/          Pages (one route per file)
@@ -35,7 +35,10 @@ src/styles/         Global styles and design tokens
 
 ## Editing content
 
-Each entry is one `.yaml` file (not `.yml`). The schemas in `src/content.config.ts` are strict, so a missing,
+- About text: `src/content/about.md` (the intro line is the `intro` field at the top).
+- Home text: `src/pages/index.astro`.
+
+Each experience or expertise entry is one `.yaml` file (not `.yml`). The schemas in `src/content.config.ts` are strict, so a missing,
 misspelt or unknown field fails the build. Quote any value that contains a colon followed by a space.
 
 ### Experience (`src/content/experience/`)
