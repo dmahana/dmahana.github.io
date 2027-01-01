@@ -1,0 +1,31 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header>
+  <div class="container bar">
+    <a class="home" href="/">Deepak Kumar Mahana</a>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-s);
+    padding-block: var(--space-s);
+  }
+
+  .home {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

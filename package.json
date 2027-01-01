@@ -1,0 +1,22 @@
+{
+  "name": "dmahana.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@typescript-eslint/parser": "8.79.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "typescript": "6.0.3"
+  }
+}

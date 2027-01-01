@@ -1,0 +1,43 @@
+<button type="button" id="theme-toggle" hidden>Use dark theme</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+  const render = () => {
+    button.textContent = isDark() ? 'Use light theme' : 'Use dark theme';
+  };
+
+  button.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.warn('Could not save the theme', error);
+    }
+    render();
+  });
+  systemDark.addEventListener('change', render);
+
+  render();
+  button.hidden = false;
+</script>
+
+<style>
+  button {
+    min-height: 2.75rem;
+    padding: 0 var(--space-s);
+    border: 1px solid var(--control-border);
+    border-radius: 0.375rem;
+    background: transparent;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+  }
+</style>
