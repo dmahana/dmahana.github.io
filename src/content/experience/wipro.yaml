@@ -1,0 +1,24 @@
+organisation: Wipro
+roles:
+  - title: DevOps Technical Lead
+    location: Melbourne, Victoria, Australia
+    start: 2023-08
+    end: 2025-10
+  - title: DevOps Engineer
+    location: Hyderabad, Telangana, India
+    start: 2021-10
+    end: 2023-07
+summary: DevOps and cloud transformation for enterprise clients.
+responsibilities:
+  - Terraform module development and maintenance for DevOps pipelines.
+  - Deployment and maintenance of multiple Azure Kubernetes Service (AKS) clusters.
+  - Deployment and maintenance of Microsoft Defender for Cloud across the Azure environment.
+  - Identity and access management and network security initiatives with the cybersecurity team.
+  - Hub-and-spoke virtual network deployment in Azure, with ExpressRoute.
+technologies:
+  - Azure
+  - Kubernetes
+  - Terraform
+  - Azure DevOps
+  - Docker
+  - Ansible

@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import LabelledList from '../components/LabelledList.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const monthYear = new Intl.DateTimeFormat('en-AU', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const formatMonth = (value: string) => monthYear.format(new Date(`${value}-01T00:00:00Z`));
+
+const employers = (await getCollection('experience'))
+  .map(({ data }) => ({
+    ...data,
+    roles: data.roles.toSorted((a, b) => b.start.localeCompare(a.start)),
+  }))
+  .sort((a, b) => b.roles[0]!.start.localeCompare(a.roles[0]!.start));
+---
+
+<BaseLayout
+  title="Experience | Deepak Kumar Mahana"
+  description="Cloud, DevOps and DevSecOps roles held by Deepak Kumar Mahana at Envision BIT, Wipro and Tata Consultancy Services."
+>
+  <PageIntro title="Experience" intro="Cloud, DevOps and DevSecOps roles, most recent first." />
+  <ol class="employers">
+    {
+      employers.map(({ organisation, roles, summary, responsibilities, technologies }) => (
+        <li>
+          <article>
+            <h2>{organisation}</h2>
+            <ol class="roles">
+              {roles.map(({ title, location, start, end }) => (
+                <li>
+                  <h3>{title}</h3>
+                  <p class="period">
+                    {formatMonth(start)} – {end ? formatMonth(end) : 'Present'}
+                  </p>
+                  <p class="location">{location}</p>
+                </li>
+              ))}
+            </ol>
+            {summary && <p class="summary">{summary}</p>}
+            {responsibilities && (
+              <ul>
+                {responsibilities.map((responsibility) => (
+                  <li>{responsibility}</li>
+                ))}
+              </ul>
+            )}
+            {technologies && <LabelledList label="Technologies" items={technologies} />}
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>
+
+<style>
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  .employers {
+    margin: var(--space-l) 0 0;
+  }
+
+  article {
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  .roles {
+    margin: 0;
+  }
+
+  .roles li {
+    margin-top: var(--space-s);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .period {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .location {
+    color: var(--text-muted);
+  }
+
+  .summary {
+    margin-top: var(--space-m);
+  }
+
+  ul {
+    margin: var(--space-s) 0 0;
+    padding-left: 1.25rem;
+  }
+</style>

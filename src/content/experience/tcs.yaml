@@ -1,0 +1,24 @@
+organisation: Tata Consultancy Services
+roles:
+  - title: Cloud Engineer
+    location: Kolkata, West Bengal, India
+    start: 2015-03
+    end: 2021-10
+summary: Cloud infrastructure management and automation.
+responsibilities:
+  - Standardisation and governance of multiple Azure subscriptions.
+  - Infrastructure as code with Terraform, Ansible and ARM templates.
+  - CI/CD pipelines for infrastructure provisioning in Azure DevOps.
+  - Management of GitHub repositories for infrastructure code.
+  - Windows Server administration, from Windows Server 2008 to 2022.
+  - Active Directory, DNS and DHCP management.
+  - Virtualisation with Hyper-V and VMware ESXi.
+  - Power BI reporting on cloud costs and other key metrics.
+  - Physical-to-virtual server migrations.
+technologies:
+  - Azure
+  - Windows Server
+  - Linux
+  - PowerShell
+  - ARM Templates
+  - Azure Networking

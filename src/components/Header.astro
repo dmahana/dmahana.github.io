@@ -1,10 +1,29 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '/experience/', label: 'Experience' },
+  { href: '/expertise/', label: 'Expertise' },
+];
+const current = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
 <header>
   <div class="container bar">
     <a class="home" href="/">Deepak Kumar Mahana</a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={href === current ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <ThemeToggle />
   </div>
 </header>
@@ -27,5 +46,32 @@ import ThemeToggle from './ThemeToggle.astro';
     color: var(--text);
     font-weight: 600;
     text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-block;
+    min-height: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  nav a[aria-current='page'] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
   }
 </style>

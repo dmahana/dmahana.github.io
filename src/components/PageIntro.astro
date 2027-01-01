@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+---
+
+<h1>{title}</h1>
+<p>{intro}</p>
+
+<style>
+  p {
+    margin-top: var(--space-m);
+    max-width: 34rem;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+  }
+</style>

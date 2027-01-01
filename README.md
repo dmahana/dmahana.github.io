@@ -25,8 +25,52 @@ The live site is still served from the `legacy-site` branch until cutover.
 .github/workflows/  CI checks
 public/             Files served as they are (favicon)
 src/assets/         Images processed by Astro
-src/components/     Header, footer and theme toggle
+src/components/     Header, footer, theme toggle, page intro and labelled list
+src/content/        Experience and expertise entries (one YAML file each)
+src/content.config.ts  Schemas for the entries
 src/layouts/        Base page layout
 src/pages/          Pages (one route per file)
 src/styles/         Global styles and design tokens
 ```
+
+## Editing content
+
+Each entry is one `.yaml` file (not `.yml`). The schemas in `src/content.config.ts` are strict, so a missing,
+misspelt or unknown field fails the build. Quote any value that contains a colon followed by a space.
+
+### Experience (`src/content/experience/`)
+
+There is one file per employer, holding one or more roles. Employers are listed by their most recent role start,
+and roles within an employer by start, both newest first. The order in the file does not matter.
+
+| Field              | Value                                        |
+| ------------------ | -------------------------------------------- |
+| `organisation`     | Employer name                                |
+| `roles`            | List with at least one role (fields below)   |
+| `summary`          | Optional, one sentence                       |
+| `responsibilities` | Optional list; leave it out if there is none |
+| `technologies`     | Optional list; leave it out if there is none |
+
+Each entry in `roles` has:
+
+| Field      | Value                                          |
+| ---------- | ---------------------------------------------- |
+| `title`    | Job title                                      |
+| `location` | Where the role was based                       |
+| `start`    | Year and month as `YYYY-MM`, such as `2023-08` |
+| `end`      | Optional `YYYY-MM`, not earlier than `start`   |
+
+Leaving out `end` marks the role as current, and the period shows as "Nov 2025 – Present". Set `end` when the
+role finishes.
+
+### Expertise domains (`src/content/expertise/`)
+
+| Field         | Value                                        |
+| ------------- | -------------------------------------------- |
+| `title`       | Domain heading                               |
+| `order`       | Whole number; domains are listed low to high |
+| `established` | Optional list, shown as "Established"        |
+| `practical`   | Optional list, shown as "Practical experience" |
+| `learning`    | Optional list, shown as "Currently learning" |
+
+At least one of the three lists is required. Leave out a list instead of leaving it empty.
