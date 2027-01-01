@@ -30,8 +30,17 @@ src/content/        About text, plus experience and expertise entries (one YAML 
 src/content.config.ts  Schemas for the entries
 src/layouts/        Base page layout
 src/pages/          Pages (one route per file), the 404 page and the sitemap endpoint
+src/scripts/        Theme script inlined before first paint
 src/styles/         Global styles and design tokens
 ```
+
+## Content security policy
+
+Every built page carries a policy in a `<meta>` tag (`security.csp` in `astro.config.mjs`). A new external script,
+image host or embed is blocked until the policy allows it, and an `is:inline` script needs its hash registered, as
+in `BaseLayout.astro`. The policy is not applied by `npm run dev`, so check with `npm run build` and
+`npm run preview`. GitHub Pages cannot send security headers, so header-only protections such as `frame-ancestors`
+are not available.
 
 ## Editing content
 
